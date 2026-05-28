@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROLLEIFLEX M1 — The Art of Precision</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --mid: #1e1e1e;
+    --light: #f2efe8;
+    --white: #fafaf8;
+    --gray: #888880;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Hide custom cursor on touch devices */
+  @media (hover: none) {
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.25s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* SCROLL PROGRESS */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 1000;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+  }
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,0.92) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    position: relative;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    position: relative;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HAMBURGER — mobile only */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.97);
+    z-index: 850;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* CAMERA IMAGE */
+  .camera-wrap {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .camera-img {
+    width: clamp(200px, 38vw, 560px);
+    filter: drop-shadow(0 40px 80px rgba(201,168,76,0.15));
+    transform-origin: center center;
+    will-change: transform, filter;
+  }
+
+  /* Deco lines */
+  .deco-line {
+    position: absolute;
+    background: var(--gold);
+    opacity: 0.2;
+  }
+
+  /* ======================== SECTION 1 — HERO ======================== */
+  #s1 {
+    height: 100vh;
+    background: var(--black);
+    flex-direction: column;
+  }
+  .hero-text {
+    position: absolute;
+    bottom: 12vh;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 13vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    mix-blend-mode: difference;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.55rem, 1.2vw, 0.7rem);
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-transform: uppercase;
+    line-height: 2;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 36px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ======================== SECTION 2 — ORIGIN ======================== */
+  #s2 { height: 100vh; background: var(--dark); }
+  #s2 .content {
+    position: absolute;
+    right: 8vw;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 340px;
+    text-align: right;
+    padding: 0 16px;
+  }
+  #s2 .big-num {
+    position: absolute;
+    left: 4vw;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 18vw, 22rem);
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ======================== SECTION 3 — CRAFTSMANSHIP ======================== */
+  #s3 { height: 100vh; background: linear-gradient(135deg, var(--black) 60%, #1a1408 100%); }
+  #s3 .content {
+    position: absolute;
+    left: 8vw;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 400px;
+    padding: 0 16px;
+  }
+  .spec-row { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .spec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding-bottom: 9px;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.55rem, 1.2vw, 0.65rem);
+    letter-spacing: 0.1em;
+    gap: 12px;
+  }
+  .spec-item .key { color: var(--gray); }
+  .spec-item .val { color: var(--gold-light); text-align: right; }
+
+  /* ======================== SECTION 4 — OPTICS ======================== */
+  #s4 { height: 100vh; background: var(--black); }
+  #s4 .content {
+    position: absolute;
+    right: 8vw;
+    bottom: 14vh;
+    max-width: 320px;
+    text-align: right;
+    padding: 0 16px;
+  }
+  .lens-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .lr1 { width: clamp(200px,35vw,400px); height: clamp(200px,35vw,400px); left: 3vw; top: 10vh; }
+  .lr2 { width: clamp(300px,52vw,600px); height: clamp(300px,52vw,600px); left: -6vw; top: 0; border-color: rgba(201,168,76,0.04); }
+  .lr3 { width: clamp(120px,22vw,250px); height: clamp(120px,22vw,250px); left: 10vw; top: 20vh; border-color: rgba(201,168,76,0.12); }
+
+  /* ======================== SECTION 5 — FILM ======================== */
+  #s5 { height: 100vh; background: var(--mid); }
+  .film-strip {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .film-track {
+    display: flex;
+    gap: 0;
+    animation: filmroll 22s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes filmroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .film-frame {
+    width: 100px; height: 75px;
+    border: 2px solid rgba(201,168,76,0.18);
+    margin: 0 5px;
+    flex-shrink: 0;
+    position: relative;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .film-frame::before, .film-frame::after {
+    content: '';
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    width: 16px; height: 9px;
+    background: var(--dark);
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .film-frame::before { top: -11px; }
+  .film-frame::after { bottom: -11px; }
+  .film-frame span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.45rem;
+    color: rgba(201,168,76,0.3);
+    letter-spacing: 0.2em;
+  }
+  #s5 .content {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+  }
+
+  /* ======================== SECTION 6 — DESIGN ======================== */
+  #s6 { height: 100vh; background: var(--black); }
+  #s6 .content {
+    position: absolute;
+    left: 8vw;
+    top: 18vh;
+    max-width: 420px;
+    padding: 0 16px;
+  }
+  .diagonal-line {
+    position: absolute;
+    right: 35vw; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold) 50%, transparent);
+    opacity: 0.18;
+  }
+  .color-swatches { display: flex; gap: 10px; margin-top: 28px; }
+  .swatch {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 2px solid transparent;
+  }
+  .swatch:hover { transform: scale(1.15); }
+  .swatch.active { border-color: var(--gold); }
+  .sw1 { background: #0a0a0a; }
+  .sw2 { background: #2a1f0a; }
+  .sw3 { background: #1a1a2a; }
+
+  /* ======================== SECTION 7 — LEGACY ======================== */
+  #s7 { height: 100vh; background: linear-gradient(160deg, #100d06 0%, var(--black) 100%); }
+  #s7 .content {
+    position: absolute;
+    right: 8vw;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 360px;
+    text-align: right;
+    padding: 0 16px;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    margin-top: 28px;
+    border-right: 1px solid rgba(201,168,76,0.3);
+    padding-right: 18px;
+  }
+  .tl-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .tl-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .tl-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  /* ======================== SECTION 8 — ACQUIRE ======================== */
+  #s8 { height: 100vh; background: var(--black); }
+  #s8 .content {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 55px 55px;
+    pointer-events: none;
+  }
+  .price-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.7rem, 1.5vw, 1rem);
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    margin-bottom: 36px;
+  }
+  .price-tag strong { color: var(--gold-light); font-size: 1.3em; }
+  .btn-acquire {
+    display: inline-block;
+    padding: 15px 44px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+  }
+  .btn-acquire::before {
+    content: '';
+    position: absolute;
+    left: -100%; top: 0; bottom: 0;
+    width: 100%;
+    background: var(--gold);
+    transition: left 0.4s ease;
+    z-index: -1;
+  }
+  .btn-acquire:hover::before { left: 0; }
+  .btn-acquire:hover { color: var(--black); }
+
+  /* ======================== SECTION 9 — CLOSING ======================== */
+  #s9 {
+    height: 100vh;
+    background: var(--dark);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .closing-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 9vw, 9rem);
+    letter-spacing: 0.15em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.4);
+    margin-bottom: 12px;
+  }
+  .closing-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.55rem, 1.2vw, 0.65rem);
+    letter-spacing: 0.5em;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+  .gold-rule { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 40px; opacity: 0.5; }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 36px;
+    list-style: none;
+    margin-bottom: 48px;
+    justify-content: center;
+  }
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .copyright {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: rgba(136,136,128,0.4);
+  }
+
+  /* ======================== SHARED CONTENT STYLES ======================== */
+  .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  #s2 h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  #s2 p { font-size: clamp(0.9rem, 1.8vw, 1.05rem); line-height: 1.8; color: rgba(242,239,232,0.65); font-style: italic; }
+
+  #s3 h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.15; margin-bottom: 20px;
+  }
+  #s3 p { font-size: clamp(0.88rem, 1.6vw, 1rem); line-height: 1.85; color: rgba(242,239,232,0.6); }
+
+  #s4 h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 7rem);
+    line-height: 0.9; margin-bottom: 18px;
+  }
+  #s4 p { font-size: clamp(0.88rem, 1.6vw, 1rem); line-height: 1.8; color: rgba(242,239,232,0.6); font-style: italic; }
+
+  #s5 h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6.5vw, 6rem);
+    font-weight: 300; font-style: italic; line-height: 1.1;
+  }
+
+  #s6 h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    line-height: 0.88; letter-spacing: 0.02em; margin-bottom: 22px;
+  }
+  #s6 p { font-size: clamp(0.88rem, 1.6vw, 1rem); line-height: 1.85; color: rgba(242,239,232,0.6); }
+
+  #s7 h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.2; margin-bottom: 20px;
+  }
+  #s7 p { font-size: clamp(0.88rem, 1.6vw, 1rem); line-height: 1.8; color: rgba(242,239,232,0.6); font-style: italic; }
+
+  #s8 h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 11vw, 12rem);
+    line-height: 0.85; letter-spacing: 0.02em; margin-bottom: 28px;
+  }
+  #s8 h2 em { color: var(--gold); font-style: normal; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ============================================================
+     RESPONSIVE — TABLET (≤768px)
+  ============================================================ */
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+
+    .camera-img { width: clamp(180px, 55vw, 320px); }
+
+    /* Hero */
+    .hero-text {
+      left: 24px; right: 24px;
+      bottom: 10vh;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero-sub { text-align: left; }
+    .deco-line { display: none; }
+
+    /* Section 2 */
+    #s2 .content {
+      right: auto; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      max-width: 90vw;
+    }
+    #s2 .big-num { font-size: clamp(5rem,22vw,10rem); left: 0; right: 0; text-align: center; }
+
+    /* Section 3 */
+    #s3 .content {
+      left: 50%; transform: translate(-50%, -50%);
+      text-align: center; max-width: 90vw;
+    }
+
+    /* Section 4 */
+    #s4 .content {
+      right: auto; left: 50%;
+      bottom: 8vh;
+      transform: translateX(-50%);
+      text-align: center; max-width: 90vw;
+    }
+    .lr1 { width: 220px; height: 220px; left: -30px; }
+    .lr2 { width: 320px; height: 320px; left: -60px; }
+    .lr3 { width: 140px; height: 140px; left: 10px; }
+
+    /* Section 6 */
+    #s6 .content {
+      left: 50%; transform: translateX(-50%);
+      top: 14vh; text-align: center; max-width: 90vw;
+    }
+    .color-swatches { justify-content: center; }
+    .diagonal-line { display: none; }
+
+    /* Section 7 */
+    #s7 .content {
+      right: auto; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center; max-width: 90vw;
+    }
+    .timeline { border-right: none; border-left: 1px solid rgba(201,168,76,0.3); padding-right: 0; padding-left: 18px; }
+    .tl-item { align-items: flex-start; }
+  }
+
+  /* ============================================================
+     RESPONSIVE — MOBILE (≤480px)
+  ============================================================ */
+  @media (max-width: 480px) {
+    nav { padding: 18px 20px; }
+
+    .camera-img { width: clamp(160px, 68vw, 280px); }
+
+    section { min-height: 100svh; }
+
+    .hero-text { left: 20px; right: 20px; bottom: 9vh; }
+
+    #s2 .content, #s3 .content, #s4 .content,
+    #s6 .content, #s7 .content {
+      max-width: 94vw;
+      padding: 0 10px;
+    }
+
+    #s5 .content { width: 94%; }
+    #s8 .content { width: 94%; }
+    .btn-acquire { padding: 14px 32px; font-size: 0.55rem; letter-spacing: 0.3em; }
+
+    .footer-links { gap: 18px 24px; }
+
+    .film-frame { width: 76px; height: 58px; margin: 0 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#s1" class="menu-link">Home</a>
+  <a href="#s3" class="menu-link">Craft</a>
+  <a href="#s4" class="menu-link">Optics</a>
+  <a href="#s7" class="menu-link">Legacy</a>
+  <a href="#s8" class="menu-link">Acquire</a>
+</div>
+
+<nav>
+  <div class="nav-logo">Rolleiflex</div>
+  <ul class="nav-links">
+    <li><a href="#s1">Home</a></li>
+    <li><a href="#s3">Craft</a></li>
+    <li><a href="#s4">Optics</a></li>
+    <li><a href="#s8">Acquire</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== FIXED CAMERA LAYER ===== -->
+<div class="camera-wrap" id="cameraWrap">
+  <img class="camera-img" id="cameraImg" src="camerablack.png" alt="Rolleiflex M1 Black Edition">
+</div>
+
+<!-- ===========================
+     SECTION 1 — HERO
+=========================== -->
+<section id="s1">
+  <div class="deco-line" style="top:0;left:60px;width:1px;height:100%"></div>
+  <div class="deco-line" style="top:0;right:60px;width:1px;height:100%"></div>
+  <div class="hero-text">
+    <div class="hero-title reveal">ROLLE<br><span>FLEX</span></div>
+    <div class="hero-sub reveal reveal-delay-1">
+      Handcrafted in<br>Germany 2024<br><br>
+      50mm f/1.8<br>
+      Rangefinder<br>
+      Limited Edition
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ===========================
+     SECTION 2 — ORIGIN
+=========================== -->
+<section id="s2">
+  <div class="big-num">01</div>
+  <div class="content reveal">
+    <span class="label">§ 01 — Origin</span>
+    <h2>BORN<br>IN<br>GERMANY</h2>
+    <p>From the workshops of precision engineering emerges a camera that transcends tools. Every dial, every curve, every engraved letter is a testament to decades of optical mastery.</p>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 3 — CRAFTSMANSHIP
+=========================== -->
+<section id="s3">
+  <div class="content reveal">
+    <span class="label">§ 02 — Craftsmanship</span>
+    <h2>Machined<br>to<br>Perfection</h2>
+    <p>Every body is milled from a single block of aircraft-grade aluminum. No shortcuts. No compromises. Only the relentless pursuit of the ideal.</p>
+    <div class="spec-row">
+      <div class="spec-item reveal reveal-delay-1">
+        <span class="key">Body Material</span>
+        <span class="val">Aerospace Aluminum</span>
+      </div>
+      <div class="spec-item reveal reveal-delay-2">
+        <span class="key">Finish</span>
+        <span class="val">Matte Black Anodized</span>
+      </div>
+      <div class="spec-item reveal reveal-delay-3">
+        <span class="key">Weight</span>
+        <span class="val">480g</span>
+      </div>
+      <div class="spec-item reveal">
+        <span class="key">Shutter</span>
+        <span class="val">1/4000s — 8s</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 4 — OPTICS
+=========================== -->
+<section id="s4">
+  <div class="lens-ring lr1"></div>
+  <div class="lens-ring lr2"></div>
+  <div class="lens-ring lr3"></div>
+  <div class="content reveal">
+    <span class="label">§ 03 — Optics</span>
+    <h2>THE<br>LENS<br>IS THE<br>SOUL</h2>
+    <p>The Rolleiflex 50mm f/1.8 renders light with uncommon character — a drawing that speaks of silver halide and analog warmth.</p>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 5 — FILM
+=========================== -->
+<section id="s5">
+  <div class="film-strip">
+    <div class="film-track" id="filmTrack"></div>
+  </div>
+  <div class="content reveal">
+    <span class="label">§ 04 — Medium</span>
+    <h2>Analog<br><em style="color:var(--gold)">Soul,</em><br>Digital<br>Clarity</h2>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 6 — DESIGN
+=========================== -->
+<section id="s6">
+  <div class="diagonal-line"></div>
+  <div class="content reveal">
+    <span class="label">§ 05 — Design</span>
+    <h2>PURE<br>BLACK<br>FORM</h2>
+    <p>A monolith in your hands. The all-black stealth edition strips away distraction, leaving only purpose. Gold engravings whisper where chrome would shout.</p>
+    <div class="color-swatches">
+      <div class="swatch sw1 active"></div>
+      <div class="swatch sw2"></div>
+      <div class="swatch sw3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 7 — LEGACY
+=========================== -->
+<section id="s7">
+  <div class="content reveal">
+    <span class="label">§ 06 — Legacy</span>
+    <h2>A Century<br>of Vision</h2>
+    <p>Rolleiflex has shaped how the world sees itself since 1929. The M1 carries that lineage into the present with quiet confidence.</p>
+    <div class="timeline">
+      <div class="tl-item reveal reveal-delay-1">
+        <span class="tl-year">1929</span>
+        <span class="tl-desc">First Rolleiflex TLR</span>
+      </div>
+      <div class="tl-item reveal reveal-delay-2">
+        <span class="tl-year">1960</span>
+        <span class="tl-desc">2.8F — The Golden Era</span>
+      </div>
+      <div class="tl-item reveal reveal-delay-3">
+        <span class="tl-year">2007</span>
+        <span class="tl-desc">Digital Transition</span>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year">2024</span>
+        <span class="tl-desc">M1 — Reborn in Black</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 8 — ACQUIRE
+=========================== -->
+<section id="s8">
+  <div class="bg-grid"></div>
+  <div class="content reveal">
+    <span class="label">§ 07 — Own It</span>
+    <h2>OWN THE<br><em>MOMENT</em></h2>
+    <div class="price-tag">Starting at <strong>€4,200</strong> — Limited to 500 units</div>
+    <a href="#" class="btn-acquire">Reserve Yours</a>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 9 — CLOSING
+=========================== -->
+<section id="s9">
+  <div class="closing-logo">ROLLEIFLEX</div>
+  <div class="closing-sub">M1 · Germany · 2024</div>
+  <div class="gold-rule"></div>
+  <ul class="footer-links">
+    <li><a href="#">Specifications</a></li>
+    <li><a href="#">Dealers</a></li>
+    <li><a href="#">Heritage</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="copyright">© 2024 Rolleiflex GmbH · All Rights Reserved</div>
+</section>
+
+<script>
+/* ---- CUSTOM CURSOR (desktop only) ---- */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+const isTouchDevice = window.matchMedia('(hover: none)').matches;
+if (!isTouchDevice) {
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a, button, .swatch').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '58px'; ring.style.height = '58px';
+      ring.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+}
+
+/* ---- PROGRESS BAR ---- */
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  bar.style.width = pct + '%';
+}, { passive: true });
+
+/* ---- HAMBURGER ---- */
+const ham    = document.getElementById('hamburger');
+const mMenu  = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mMenu.classList.toggle('open');
+});
+document.querySelectorAll('.menu-link').forEach(a => {
+  a.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mMenu.classList.remove('open');
+  });
+});
+
+/* ---- FILM STRIP ---- */
+const track  = document.getElementById('filmTrack');
+const labels = ['M1','RF','50','1.8','GER','24','ROLL','EI','FLEX'];
+let fHTML = '';
+for (let i = 0; i < 40; i++) fHTML += `<div class="film-frame"><span>${labels[i % labels.length]}</span></div>`;
+track.innerHTML = fHTML + fHTML;
+
+/* ---- CAMERA SCROLL ANIMATION ---- */
+const isMobile = () => window.innerWidth <= 768;
+
+const sectionDefs = [
+  { id:'s1', scale:1,    rotX:0,  rotY:0,   rotZ:0,  tx:0,   ty:0,   br:1    },
+  { id:'s2', scale:0.72, rotX:0,  rotY:14,  rotZ:-4, tx:-24, ty:0,   br:0.85 },
+  { id:'s3', scale:0.65, rotX:5,  rotY:-10, rotZ:3,  tx:28,  ty:-12, br:0.9  },
+  { id:'s4', scale:1.2,  rotX:0,  rotY:0,   rotZ:0,  tx:-14, ty:10,  br:1.1  },
+  { id:'s5', scale:0.55, rotX:20, rotY:0,   rotZ:-8, tx:0,   ty:18,  br:0.7  },
+  { id:'s6', scale:0.8,  rotX:-5, rotY:18,  rotZ:5,  tx:26,  ty:-8,  br:0.95 },
+  { id:'s7', scale:0.68, rotX:0,  rotY:-18, rotZ:-3, tx:-26, ty:0,   br:0.85 },
+  { id:'s8', scale:1.15, rotX:0,  rotY:0,   rotZ:0,  tx:0,   ty:-18, br:1.2  },
+  { id:'s9', scale:0.5,  rotX:-10,rotY:5,   rotZ:10, tx:0,   ty:28,  br:0.6  },
+];
+
+const sections = sectionDefs.map(d => ({
+  ...d,
+  el: document.getElementById(d.id)
+}));
+
+const cam = document.getElementById('cameraImg');
+let cS=1, cRX=0, cRY=0, cRZ=0, cTx=0, cTy=0, cBr=1;
+let tS=1, tRX=0, tRY=0, tRZ=0, tTx=0, tTy=0, tBr=1;
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function getProgress() {
+  const mid = window.scrollY + window.innerHeight * 0.5;
+  for (let i = 0; i < sections.length - 1; i++) {
+    const s = sections[i], ns = sections[i+1];
+    const sTop = s.el.offsetTop, nsTop = ns.el.offsetTop;
+    if (mid >= sTop && mid < nsTop) {
+      const raw = (mid - sTop) / (nsTop - sTop);
+      const t = raw < 0.5 ? 2*raw*raw : -1+(4-2*raw)*raw;
+      return { from: s, to: ns, t };
+    }
+  }
+  return { from: sections[sections.length-1], to: sections[sections.length-1], t: 0 };
+}
+
+function updateTargets() {
+  const mob = isMobile();
+  const { from, to, t } = getProgress();
+  // On mobile reduce rotations and translations for better readability
+  const rf = mob ? 0.4 : 1;
+  const tf = mob ? 0.5 : 1;
+  tS   = lerp(from.scale, to.scale, t);
+  tRX  = lerp(from.rotX,  to.rotX,  t) * rf;
+  tRY  = lerp(from.rotY,  to.rotY,  t) * rf;
+  tRZ  = lerp(from.rotZ,  to.rotZ,  t) * rf;
+  tTx  = lerp(from.tx,    to.tx,    t) * tf;
+  tTy  = lerp(from.ty,    to.ty,    t) * tf;
+  tBr  = lerp(from.br,    to.br,    t);
+}
+
+function animateCamera() {
+  const sp = 0.09;
+  cS  += (tS  - cS)  * sp;
+  cRX += (tRX - cRX) * sp;
+  cRY += (tRY - cRY) * sp;
+  cRZ += (tRZ - cRZ) * sp;
+  cTx += (tTx - cTx) * sp;
+  cTy += (tTy - cTy) * sp;
+  cBr += (tBr - cBr) * sp;
+
+  cam.style.transform = `translate(${cTx}px,${cTy}px) scale(${cS}) perspective(800px) rotateX(${cRX}deg) rotateY(${cRY}deg) rotateZ(${cRZ}deg)`;
+  cam.style.filter = `drop-shadow(0 40px 80px rgba(201,168,76,0.15)) brightness(${cBr})`;
+  requestAnimationFrame(animateCamera);
+}
+
+window.addEventListener('scroll', updateTargets, { passive: true });
+window.addEventListener('resize', updateTargets);
+animateCamera();
+updateTargets();
+
+/* ---- SCROLL REVEAL ---- */
+const revEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+revEls.forEach(el => revObs.observe(el));
+
+/* ---- COLOR SWATCHES ---- */
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
